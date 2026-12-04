@@ -7,8 +7,6 @@ import User from './models/User.js';
 import Cart from './models/Cart.js';
 import Order from './models/Order.js';
 
-// Optional, development-only starter data. It never clears collections or overwrites normal records.
-// IDs match the separate JSON examples previously provided for the SkyShop schema.
 const products = [
   { _id: '66a100000000000000000001', name: 'Cloud Knit Cardigan', category: 'Fashion', price: 1290, oldPrice: 1590, rating: 4.9, reviews: 128, tag: 'BESTSELLER', bg: '#e2efff', image: 'Cloud Knit Cardigan.jpg', description: 'A soft, everyday layer with a relaxed fit.', stock: 18 },
   { _id: '66a100000000000000000002', name: 'Everyday Tote', category: 'Accessories', price: 680, rating: 4.8, reviews: 86, tag: 'EVERYDAY PICK', bg: '#f7e8d7', image: 'Everyday Tote.jpg', description: 'Roomy, sturdy, and ready for wherever you go.', stock: 24 },

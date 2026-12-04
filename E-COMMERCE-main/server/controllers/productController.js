@@ -99,8 +99,10 @@ export const updateProduct = asyncHandler(async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) throw httpError('Invalid product ID.', 400);
   const changes = pickProductFields(req.body);
   if (!Object.keys(changes).length) throw httpError('Provide at least one supported product field.', 400);
-  const product = await Product.findByIdAndUpdate(req.params.id, changes, { new: true, runValidators: true, context: 'query' });
+  const product = await Product.findById(req.params.id);
   if (!product) throw httpError('Product not found.', 404);
+  product.set(changes);
+  await product.save();
   res.json({ success: true, message: 'Product updated.', data: product });
 });
 

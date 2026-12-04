@@ -808,7 +808,7 @@ a {
   background-image: url('./images/Cloud.png'), linear-gradient(150deg, #2a4560, #243f56);
   background-repeat: no-repeat;
   background-position: center, center;
-  background-size: 62%, cover;
+  background-size: 85%, cover;
 }
 .story-visual img {
   width: 100%;
