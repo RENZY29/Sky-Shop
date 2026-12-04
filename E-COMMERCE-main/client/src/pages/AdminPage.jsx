@@ -139,9 +139,20 @@ export default function AdminPage({ state, actions }) {
                     : adminError ? <div className="orders-state orders-error" role="alert"><p>{adminError}</p><button className="secondary-button" type="button" onClick={loadAdminOrders}>Try again</button></div>
                       : adminFilteredOrders.length ? (
                           <div className="admin-order-list">
-                              {adminFilteredOrders.map((order) => (
+                              {adminFilteredOrders.map((order) => {
+                                const fullAddress = [
+                                  order.shippingAddress?.addressLine1,
+                                  order.shippingAddress?.addressLine2,
+                                  order.shippingAddress?.city,
+                                  order.shippingAddress?.province,
+                                  order.shippingAddress?.postalCode,
+                                  order.shippingAddress?.country,
+                                ].filter(Boolean).join(', ');
+                                return (
                                   <article className="admin-order-row" key={order._id}>
-                                      <div className="admin-order-main"><strong>#{String(order._id).slice(-8).toUpperCase()}</strong><span>{order.customer?.name || 'Customer'}</span><small>{order.customer?.email || order.userId?.email || ''}</small></div>
+                                      <div className="admin-order-main"><strong>#{String(order._id).slice(-8).toUpperCase()}</strong><span>{order.customer?.name || 'Customer'}</span><small>{order.customer?.email || order.userId?.email || ''}</small>
+                                          <div className="admin-order-delivery"><small>Ship to: {fullAddress || 'Shipping address unavailable'}</small><small>Phone: {order.customer?.phone || 'Phone unavailable'}</small></div>
+                                      </div>
                                       <div className="admin-order-meta"><span>{order.createdAt ? new Intl.DateTimeFormat('en-PH', { dateStyle: 'medium' }).format(new Date(order.createdAt)) : 'Date unavailable'}</span><span>{order.items?.length || 0} item{order.items?.length === 1 ? '' : 's'}</span><strong>{peso(order.total)}</strong></div>
                                       <div className="admin-order-actions">
                                           <select aria-label={`Status for order ${String(order._id).slice(-8)}`} value={adminStatusDrafts[order._id] || order.status} disabled={order.status === 'cancelled'} onChange={(event) => setAdminStatusDrafts((previous) => ({ ...previous, [order._id]: event.target.value }))}>
@@ -152,7 +163,8 @@ export default function AdminPage({ state, actions }) {
                                           </button>
                                       </div>
                                   </article>
-                              ))}
+                                );
+                              })}
                           </div>
                       ) : <div className="orders-empty"><h2>No orders match this status.</h2><p>Try another filter or check again after a new order comes in.</p></div>}
                     </>

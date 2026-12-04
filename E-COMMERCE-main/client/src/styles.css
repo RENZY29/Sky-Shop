@@ -2519,6 +2519,8 @@ main:not(.page-story) > .story-values-section { display: none; }
 .admin-order-main strong { color: var(--navy); font-size: 13px; }
 .admin-order-main span { color: var(--ink-2); font-size: 12px; }
 .admin-order-main small,.admin-order-meta span { color: var(--ink-3); font-size: 10px; }
+.admin-order-delivery { display: grid; gap: 2px; min-width: 0; }
+.admin-order-delivery small { overflow-wrap: anywhere; line-height: 1.4; }
 .admin-order-meta strong { color: var(--navy); font-size: 12px; }
 .admin-order-actions { display: flex; align-items: center; gap: 7px; }
 .admin-order-actions select:disabled { opacity: .6; }

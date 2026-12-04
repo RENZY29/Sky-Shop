@@ -59,7 +59,7 @@ export default function StorefrontPage({ state, actions }) {
                   >
                       Explore the collection <ArrowRight size={17} />
                   </button>
-                  <div className="social-proof">
+                  {/* <div className="social-proof">
                       <div className="avatar-stack">
                           <span>J</span>
                           <span>M</span>
@@ -69,7 +69,7 @@ export default function StorefrontPage({ state, actions }) {
                           <div className="proof-stars">★★★★★</div>
                           <small>Loved by 2,400+ happy shoppers</small>
                       </div>
-                  </div>
+                  </div> */}
               </div>
               <div className="hero-footnote">
                   <span className="footnote-icon">
